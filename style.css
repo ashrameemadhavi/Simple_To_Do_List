@@ -1,0 +1,424 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(50px, 50px) rotate(360deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 2.8rem;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.4), 
+                 3px 3px 10px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 35px;
+    font-size: 1rem;
+    text-align: center;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+    line-height: 1.6;
+}
+
+.hint {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 4px;
+}
+
+/* Input Container */
+.input-container {
+    display: flex;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.input-container:focus-within {
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
+}
+
+#todo-input {
+    flex: 1;
+    padding: 16px 24px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 30px 0 0 30px;
+    outline: none;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+#todo-input::placeholder {
+    color: #aaa;
+}
+
+#todo-input:focus {
+    background: white;
+}
+
+/* Shake animation for empty input */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.input-container.error {
+    animation: shake 0.4s ease;
+}
+
+#add-btn {
+    padding: 16px 32px;
+    font-size: 1.05rem;
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+    border: none;
+    border-radius: 0 30px 30px 0;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-icon {
+    display: none;
+    font-size: 1.5rem;
+    font-weight: 300;
+}
+
+#add-btn:hover {
+    background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.5);
+}
+
+#add-btn:active {
+    transform: translateY(0);
+}
+
+/* Success ripple effect */
+@keyframes ripple {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+#add-btn.success::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 0.6s ease-out;
+}
+
+/* Todo List */
+#todo-list {
+    list-style: none;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 0;
+}
+
+#todo-list li {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideIn 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#todo-list li:hover {
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 14px 28px rgba(102, 126, 234, 0.25);
+    background: white;
+}
+
+#todo-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #667eea, #764ba2);
+    border-radius: 16px 0 0 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#todo-list li:hover::before {
+    opacity: 1;
+}
+
+/* Checkbox */
+#todo-list li input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    accent-color: #667eea;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+#todo-list li input[type="checkbox"]:hover {
+    transform: scale(1.15);
+}
+
+#todo-list li input[type="checkbox"]:checked {
+    animation: checkPop 0.3s ease;
+}
+
+@keyframes checkPop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+/* Todo text */
+#todo-list li span {
+    flex: 1;
+    font-size: 1.05rem;
+    color: #2c3e50;
+    cursor: pointer;
+    user-select: none;
+    word-break: break-word;
+    transition: all 0.3s ease;
+    line-height: 1.5;
+}
+
+#todo-list li span:hover {
+    color: #667eea;
+}
+
+#todo-list li span::after {
+    content: '✏️';
+    opacity: 0;
+    margin-left: 8px;
+    font-size: 0.85rem;
+    transition: opacity 0.3s ease;
+}
+
+#todo-list li:hover span::after {
+    opacity: 0.5;
+}
+
+/* Delete button - hidden by default */
+#todo-list li button {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+#todo-list li:hover button {
+    opacity: 1;
+    transform: scale(1);
+}
+
+#todo-list li button:hover {
+    background: linear-gradient(135deg, #da190b 0%, #f44336 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(244, 67, 54, 0.4);
+}
+
+#todo-list li button:active {
+    transform: scale(0.95);
+}
+
+/* Delete animation */
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+.deleting {
+    animation: fadeOut 0.4s ease forwards;
+}
+
+/* Stats section */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    color: white;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stats span {
+    font-weight: 500;
+}
+
+/* Empty state */
+#todo-list:empty::after {
+    content: "📝 No tasks yet!\AStart by adding your first todo above";
+    white-space: pre-line;
+    display: block;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.15rem;
+    padding: 60px 20px;
+    font-style: italic;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    line-height: 1.8;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+    
+    p {
+        font-size: 0.9rem;
+    }
+    
+    .hint {
+        font-size: 0.75rem;
+    }
+    
+    #todo-input {
+        padding: 14px 18px;
+        font-size: 1rem;
+    }
+    
+    #add-btn {
+        padding: 14px 20px;
+    }
+    
+    .btn-text {
+        display: none;
+    }
+    
+    .btn-icon {
+        display: inline;
+    }
+    
+    #todo-list li {
+        padding: 14px 16px;
+        gap: 10px;
+    }
+    
+    #todo-list li span {
+        font-size: 0.95rem;
+    }
+    
+    #todo-list li button {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+    .stats {
+        font-size: 0.85rem;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+}
